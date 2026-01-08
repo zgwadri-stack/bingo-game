@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Records Office Bingo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+  <!-- STYLE SECTION -->
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 420px;
+      margin: auto;
+    }
+    .cell {
+      padding: 15px;
+      border: 2px solid #333;
+      cursor: pointer;
+      background: #f2f2f2;
+    }
+    .correct {
+      background: #9be7a3;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- PAGE CONTENT -->
+  <h2>🎓 Student Records Office Bingo</h2>
+  <p>Click only the tasks related to the Records Office</p>
+
+  <!-- BINGO GRID WILL APPEAR HERE -->
+  <div class="grid" id="grid"></div>
+
+  <!-- JAVASCRIPT SECTION -->
+  <script>
+const items = [
+  { text: "Transcript request processing", correct: true },
+  { text: "Cafeteria meal planning", correct: false },
+  { text: "Grade change documentation", correct: true },
+  { text: "Student ID number management", correct: true },
+  { text: "Hostel room allocation", correct: false },
+  { text: "Degree completion status updates", correct: true },
+  { text: "Classroom seating arrangements", correct: false },
+  { text: "Issuing official transcripts", correct: true },
+  { text: "Academic history maintenance", correct: true },
+  { text: "Sports team tryouts", correct: false },
+  { text: "Name correction on academic records", correct: true },
+  { text: "Archiving student files", correct: true },
+  { text: "Campus shuttle scheduling", correct: false },
+  { text: "Enrollment verification letters", correct: true },
+  { text: "Exam question paper printing", correct: false },
+  { text: "Record confidentiality compliance (FERPA)", correct: true }
+];
+
+// 🔀 RANDOMIZE ITEMS
+function shuffle(array) {
+  return array.sort(() => Math.random() - 0.5);
+}
+shuffle(items);
+
+const grid = document.getElementById("grid");
+
+// CREATE BINGO CELLS
+items.forEach(item => {
+  const div = document.createElement("div");
+  div.className = "cell";
+  div.innerText = item.text;
+
+  div.onclick = () => {
+    if (!item.correct) {
+      alert("❌ Wrong choice! Game reset.");
+      location.reload();
+    } else {
+      div.classList.add("correct");
+      checkBingo();
+    }
+  };
+
+  grid.appendChild(div);
+});
+
+// CHECK FOR BINGO
+function checkBingo() {
+  const cells = [...document.querySelectorAll(".cell")];
+  const wins = [
+    [0,1,2,3],[4,5,6,7],[8,9,10,11],[12,13,14,15],
+    [0,4,8,12],[1,5,9,13],[2,6,10,14],[3,7,11,15],
+    [0,5,10,15],[3,6,9,12]
+  ];
+
+  wins.forEach(pattern => {
+    if (pattern.every(i => cells[i].classList.contains("correct"))) {
+      alert("🎉 BINGO! You win!");
+    }
+  });
+}
+</script>
+
+
+</body>
+</html>
